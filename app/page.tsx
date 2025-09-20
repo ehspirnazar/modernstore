@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getProducts } from "@/lib/api";
 import { ProductSlider } from "@/components/ui/ProductSlider";
 import { Carousel } from "@/components/ui/carousel";
@@ -10,8 +11,8 @@ export default async function Home() {
     <main className="">
       <Carousel slides={["/banner1.jpg", "/banner2.jpg", "/banner3.jpg"]} />
 
-      <div className="p-7">
-        <ProductSlider title="Featured" products={products.slice(0, 6)} />
+      <div className="p-7 max-w-[1920px] mx-auto">
+        <ProductSlider title="Featured" products={products.slice(0, 10)} />
         <ProductSlider
           title="Electronics"
           products={products.filter((p: any) => p.category === "electronics")}

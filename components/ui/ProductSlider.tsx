@@ -5,6 +5,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 type Product = {
   id: number;
@@ -35,9 +36,19 @@ export function ProductSlider({
     <div className="w-full relative my-10">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-2xl font-bold">{title}</h2>
-        <Button variant="link" size="sm">
-          View all
-        </Button>
+        {title === "Featured" ? (
+          <Link href="/shop">
+            <Button variant="link" size="sm">
+              View all
+            </Button>
+          </Link>
+        ) : (
+          <Link href={`/shop?category=${title.toLowerCase()}`}>
+            <Button variant="link" size="sm">
+              View all
+            </Button>
+          </Link>
+        )}
       </div>
 
       <Button
