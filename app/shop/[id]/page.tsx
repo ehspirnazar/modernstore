@@ -2,6 +2,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { AddToCartButton } from "@/components/ui/addtocartbutton";
 
 type Product = {
   id: number;
@@ -68,7 +69,7 @@ export default async function ProductPage({
             <p>{product.description}</p>
           </CardContent>
           <CardFooter>
-            <Button className="w-full">Add to Cart</Button>
+            <AddToCartButton product={product} />
           </CardFooter>
         </Card>
       </div>
